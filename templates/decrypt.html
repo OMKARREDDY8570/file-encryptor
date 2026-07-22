@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Decrypt File - Secure File Encryptor{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Decrypt File</h1>
+  <p class="page-subtitle">Restore your original file using your master password & AES-256 decryption key.</p>
+</div>
+
+<div style="max-width: 700px; margin: 0 auto;">
+  <form id="cryptoForm" action="{{ url_for('main.decrypt') }}" method="POST" enctype="multipart/form-data">
+    <div class="glass-card">
+      
+      <!-- Drag & Drop Zone -->
+      <div class="dropzone" id="dropzone">
+        <div class="dropzone-icon">🔓</div>
+        <div class="dropzone-title">Drag & Drop your encrypted (.enc) file here</div>
+        <div class="dropzone-subtitle">or click to select file</div>
+        <input type="file" name="file" id="fileInput" class="file-input-hidden" required>
+      </div>
+
+      <!-- File Information Metadata Card -->
+      <div class="file-info-card" id="fileInfoCard">
+        <div style="font-weight: 700; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.5rem;">
+          Encrypted File Uploaded
+        </div>
+        <div class="file-info-grid">
+          <div class="info-item">
+            <span class="info-label">Filename</span>
+            <span class="info-val" id="infoFilename">-</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Size</span>
+            <span class="info-val" id="infoSize">-</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">Encrypted Hash</span>
+            <span class="info-val" id="infoHash" style="font-family: monospace; font-size: 0.8rem;">-</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Password Section -->
+      <div class="form-group">
+        <label class="form-label" for="passwordInput">Decryption Password</label>
+        <div class="input-wrapper">
+          <input type="password" name="password" id="passwordInput" class="form-input" placeholder="Enter password used during encryption..." required>
+          <button type="button" id="togglePasswordBtn" class="toggle-password-btn" title="Show/Hide Password">👁️</button>
+        </div>
+      </div>
+
+      <!-- Progress Bar Area -->
+      <div class="progress-container" id="progressContainer">
+        <div class="progress-label">
+          <span>Decrypting file payload & verifying tag...</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+      </div>
+
+      <!-- Submit Action -->
+      <div style="margin-top: 2rem;">
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          🔓 Decrypt & Restore File
+        </button>
+      </div>
+
+      <!-- Result Card -->
+      <div id="resultBox" style="display: none; margin-top: 1.5rem; padding: 1.25rem; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: var(--radius-md); text-align: center;">
+        <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎉</div>
+        <h4 style="color: var(--success); font-size: 1.2rem; margin-bottom: 0.5rem;">Decryption Succeeded!</h4>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Payload authentication tag verified cleanly. Click below to download your restored file.</p>
+        <a id="downloadResultBtn" href="#" class="btn btn-primary">
+          ⬇️ Download Restored File
+        </a>
+      </div>
+
+    </div>
+  </form>
+</div>
+{% endblock %}

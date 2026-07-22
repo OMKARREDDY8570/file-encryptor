@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Secure File Encryptor{% endblock %}</title>
+  <meta name="description" content="Production-grade AES-256 file encryption and decryption web application.">
+  
+  <!-- Modern Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- CSS Design System -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="{{ url_for('main.index') }}" class="brand">
+      <span class="brand-icon">🛡️</span>
+      SecureEncrypt
+    </a>
+    
+    <ul class="nav-links">
+      <li class="nav-item">
+        <a href="{{ url_for('main.index') }}" class="{% if request.endpoint == 'main.index' %}active{% endif %}">
+          🏠 Home
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="{{ url_for('main.encrypt') }}" class="{% if request.endpoint == 'main.encrypt' %}active{% endif %}">
+          🔒 Encrypt
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="{{ url_for('main.decrypt') }}" class="{% if request.endpoint == 'main.decrypt' %}active{% endif %}">
+          🔓 Decrypt
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="{{ url_for('main.history') }}" class="{% if request.endpoint == 'main.history' %}active{% endif %}">
+          📜 History
+        </a>
+      </li>
+      <li class="nav-item">
+        <a href="{{ url_for('main.settings') }}" class="{% if request.endpoint == 'main.settings' %}active{% endif %}">
+          ⚙️ Settings
+        </a>
+      </li>
+    </ul>
+
+    <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Theme">
+      <span id="themeIcon">🌙</span> Theme
+    </button>
+  </nav>
+
+  <!-- Flash Messages Container -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div style="max-width: 1200px; margin: 1rem auto 0; padding: 0 1.5rem;">
+        {% for category, message in messages %}
+          <div class="toast toast-{{ 'error' if category == 'error' else 'success' }}" style="margin-bottom: 0.5rem; animation: none;">
+            <span>{{ '❌' if category == 'error' else '✅' }}</span>
+            <div>{{ message }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <!-- Main View Area -->
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 Secure File Encryptor. Powered by AES-256-GCM & PBKDF2HMAC. Production Ready.</p>
+  </footer>
+
+  <!-- JavaScript Modules -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block title %}Settings - Secure File Encryptor{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Application Settings</h1>
+  <p class="page-subtitle">Configure security policies, upload parameters, and visual theme preferences.</p>
+</div>
+
+<div style="max-width: 700px; margin: 0 auto;">
+  <form action="{{ url_for('main.settings') }}" method="POST">
+    <div class="glass-card">
+      
+      <h3 style="font-size: 1.25rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.75rem;">
+        Preferences
+      </h3>
+
+      <div class="form-group">
+        <label class="form-label" for="default_theme">Default Appearance Theme</label>
+        <select name="default_theme" id="default_theme" class="form-input">
+          <option value="dark" {% if settings.default_theme == 'dark' %}selected{% endif %}>🌙 Dark Glassmorphism (Recommended)</option>
+          <option value="light" {% if settings.default_theme == 'light' %}selected{% endif %}>☀️ Light Mode</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="auto_cleanup">Temporary Files Retention Expiry</label>
+        <select name="auto_cleanup" id="auto_cleanup" class="form-input">
+          <option value="15" {% if settings.auto_cleanup_minutes == '15' %}selected{% endif %}>15 Minutes</option>
+          <option value="30" {% if settings.auto_cleanup_minutes == '30' %}selected{% endif %}>30 Minutes</option>
+          <option value="60" {% if settings.auto_cleanup_minutes == '60' %}selected{% endif %}>1 Hour (Default)</option>
+          <option value="120" {% if settings.auto_cleanup_minutes == '120' %}selected{% endif %}>2 Hours</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="max_upload_size">Maximum File Upload Limit (MB)</label>
+        <input type="number" name="max_upload_size" id="max_upload_size" class="form-input" value="{{ settings.max_upload_size_mb }}" min="10" max="500">
+      </div>
+
+      <div style="margin-top: 2rem;">
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          💾 Save Settings
+        </button>
+      </div>
+
+    </div>
+  </form>
+
+  <div class="glass-card" style="margin-top: 2rem;">
+    <h3 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--accent-primary);">
+      🔐 Cryptographic Specifications
+    </h3>
+    <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; color: var(--text-secondary); font-size: 0.95rem;">
+      <li>⚡ <strong>Cipher:</strong> AES-256-GCM (NIST SP 800-38D)</li>
+      <li>🔑 <strong>KDF:</strong> PBKDF2HMAC with SHA-256</li>
+      <li>🔄 <strong>KDF Iterations:</strong> 100,000 passes</li>
+      <li>🎲 <strong>Salt Size:</strong> 16 Bytes (128-bit random)</li>
+      <li>📌 <strong>Nonce Size:</strong> 12 Bytes (96-bit random)</li>
+      <li>🏷️ <strong>Auth Tag:</strong> 16 Bytes (128-bit GCM tag)</li>
+      <li>🗂️ <strong>Hashing Algorithm:</strong> SHA-256</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

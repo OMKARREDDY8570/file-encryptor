@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Activity History - Secure File Encryptor{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Activity History</h1>
+  <p class="page-subtitle">Track your recent file encryption and decryption operations.</p>
+</div>
+
+<div class="glass-card">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+    <h3 style="font-size: 1.3rem;">Processed Records</h3>
+    {% if records %}
+      <button id="clearHistoryBtn" class="btn btn-danger btn-sm">
+        🗑️ Wipe All History
+      </button>
+    {% endif %}
+  </div>
+
+  {% if records %}
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Filename</th>
+            <th>Type</th>
+            <th>Original Size</th>
+            <th>Output Size</th>
+            <th>SHA-256 Hash</th>
+            <th>Timestamp</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for rec in records %}
+            <tr>
+              <td style="font-weight: 600;">{{ rec.filename }}</td>
+              <td>
+                <span class="badge badge-{{ rec.action_type }}">
+                  {{ rec.action_type }}
+                </span>
+              </td>
+              <td>{{ format_file_size(rec.original_size) }}</td>
+              <td>{{ format_file_size(rec.processed_size) }}</td>
+              <td style="font-family: monospace; font-size: 0.8rem; color: var(--text-muted);" title="{{ rec.file_hash }}">
+                {{ rec.file_hash[:12] }}...{{ rec.file_hash[-6:] }}
+              </td>
+              <td style="color: var(--text-muted); font-size: 0.85rem;">{{ rec.created_at.strftime('%Y-%m-%d %H:%M') if rec.created_at }}</td>
+              <td style="display: flex; gap: 0.5rem; align-items: center;">
+                <a href="{{ url_for('main.download_file', file_id=rec.file_id) }}" class="btn btn-secondary btn-sm" title="Download Again">
+                  ⬇️
+                </a>
+                <form action="{{ url_for('main.delete_history_item', file_id=rec.file_id) }}" method="POST" style="display: inline;">
+                  <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Delete this record?')" title="Delete Entry">
+                    🗑️
+                  </button>
+                </form>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div style="text-align: center; padding: 3rem 1rem;">
+      <div style="font-size: 3rem; margin-bottom: 1rem;">📂</div>
+      <h4>No History Found</h4>
+      <p style="color: var(--text-secondary); margin-top: 0.5rem;">Your processing history is completely empty.</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

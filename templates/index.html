@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Secure File Encryptor{% endblock %}
+
+{% block content %}
+<div class="hero-grid">
+  <div class="hero-text">
+    <h1>Military-Grade File Encryption Made Simple.</h1>
+    <p>Encrypt and protect your sensitive documents, images, and archives with authenticated AES-256-GCM encryption before sharing or storing them anywhere.</p>
+    <div class="cta-group">
+      <a href="{{ url_for('main.encrypt') }}" class="btn btn-primary">
+        🔒 Encrypt File Now
+      </a>
+      <a href="{{ url_for('main.decrypt') }}" class="btn btn-secondary">
+        🔓 Decrypt File
+      </a>
+    </div>
+  </div>
+
+  <div class="glass-card" style="text-align: center; padding: 3rem 2rem;">
+    <div style="font-size: 4rem; margin-bottom: 1rem;">🔐</div>
+    <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Zero Knowledge Architecture</h3>
+    <p style="color: var(--text-secondary); font-size: 0.95rem;">Your encryption keys and raw passwords are never saved, stored, or transmitted to any remote database. Derived strictly in volatile memory.</p>
+  </div>
+</div>
+
+<!-- Features Grid -->
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+  <div class="glass-card">
+    <div style="font-size: 2rem; margin-bottom: 0.75rem;">🛡️</div>
+    <h4 style="font-size: 1.15rem; margin-bottom: 0.5rem;">AES-256-GCM Mode</h4>
+    <p style="color: var(--text-secondary); font-size: 0.9rem;">Authenticated encryption algorithm that guarantees confidentiality and detects payload tampering.</p>
+  </div>
+
+  <div class="glass-card">
+    <div style="font-size: 2rem; margin-bottom: 0.75rem;">🔑</div>
+    <h4 style="font-size: 1.15rem; margin-bottom: 0.5rem;">PBKDF2HMAC Key Derivation</h4>
+    <p style="color: var(--text-secondary); font-size: 0.9rem;">Hardened key stretching with 100,000 iterations and cryptographically random 16-byte salts.</p>
+  </div>
+
+  <div class="glass-card">
+    <div style="font-size: 2rem; margin-bottom: 0.75rem;">⚡</div>
+    <h4 style="font-size: 1.15rem; margin-bottom: 0.5rem;">SHA-256 Verification</h4>
+    <p style="color: var(--text-secondary); font-size: 0.9rem;">Computes SHA-256 checksums before and after encryption to verify file integrity.</p>
+  </div>
+
+  <div class="glass-card">
+    <div style="font-size: 2rem; margin-bottom: 0.75rem;">🧹</div>
+    <h4 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Secure Shredding</h4>
+    <p style="color: var(--text-secondary); font-size: 0.9rem;">Temporary files are automatically overwritten with random byte passes before unlinking.</p>
+  </div>
+</div>
+
+<!-- Recent Activity Overview -->
+<div class="glass-card">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+    <h3 style="font-size: 1.3rem;">Recent Activity</h3>
+    <a href="{{ url_for('main.history') }}" class="btn btn-secondary btn-sm">View Full History &rarr;</a>
+  </div>
+
+  {% if recent_encryptions or recent_decryptions %}
+    <div class="table-responsive">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Filename</th>
+            <th>Type</th>
+            <th>Size</th>
+            <th>SHA-256</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in recent_encryptions + recent_decryptions %}
+            <tr>
+              <td style="font-weight: 600;">{{ item.filename }}</td>
+              <td>
+                <span class="badge badge-{{ item.action_type }}">
+                  {{ item.action_type }}
+                </span>
+              </td>
+              <td>{{ format_file_size(item.processed_size) }}</td>
+              <td style="font-family: monospace; font-size: 0.8rem; color: var(--text-muted);">
+                {{ item.file_hash[:16] }}...
+              </td>
+              <td style="color: var(--text-muted); font-size: 0.85rem;">{{ item.created_at.strftime('%b %d, %H:%M') if item.created_at }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p style="color: var(--text-muted); text-align: center; padding: 2rem 0;">No encryption or decryption history found yet. Start by encrypting a file!</p>
+  {% endif %}
+</div>
+{% endblock %}

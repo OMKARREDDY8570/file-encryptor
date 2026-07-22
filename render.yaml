@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: secure-file-encryptor
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: MAX_CONTENT_LENGTH
+        value: "104857600"
