@@ -1,19 +1,20 @@
 {% extends 'base.html' %}
 
-{% block title %}Activity History - Secure File Encryptor{% endblock %}
+{% block title %}Activity — Cipher Studio{% endblock %}
 
 {% block content %}
 <div class="page-header">
-  <h1 class="page-title">Activity History</h1>
-  <p class="page-subtitle">Track your recent file encryption and decryption operations.</p>
+  <div class="eyebrow"><span class="status-dot"></span> YOUR WORKSPACE</div>
+  <h1 class="page-title">Activity</h1>
+  <p class="page-subtitle">A private record of files you've protected and restored.</p>
 </div>
 
 <div class="glass-card">
   <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
-    <h3 style="font-size: 1.3rem;">Processed Records</h3>
+    <h3 style="font-size: 1.3rem;">File activity</h3>
     {% if records %}
       <button id="clearHistoryBtn" class="btn btn-danger btn-sm">
-        🗑️ Wipe All History
+        Clear activity
       </button>
     {% endif %}
   </div>
@@ -24,11 +25,11 @@
         <thead>
           <tr>
             <th>Filename</th>
-            <th>Type</th>
+            <th>Action</th>
             <th>Original Size</th>
             <th>Output Size</th>
-            <th>SHA-256 Hash</th>
-            <th>Timestamp</th>
+            <th>Fingerprint</th>
+            <th>Date</th>
             <th>Actions</th>
           </tr>
         </thead>
@@ -65,8 +66,8 @@
   {% else %}
     <div style="text-align: center; padding: 3rem 1rem;">
       <div style="font-size: 3rem; margin-bottom: 1rem;">📂</div>
-      <h4>No History Found</h4>
-      <p style="color: var(--text-secondary); margin-top: 0.5rem;">Your processing history is completely empty.</p>
+      <h4>No activity yet</h4>
+      <p style="color: var(--text-secondary); margin-top: 0.5rem;">Your protected and restored files will appear here.</p>
     </div>
   {% endif %}
 </div>

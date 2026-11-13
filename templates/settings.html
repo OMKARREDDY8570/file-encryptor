@@ -1,11 +1,12 @@
 {% extends 'base.html' %}
 
-{% block title %}Settings - Secure File Encryptor{% endblock %}
+{% block title %}Settings — Cipher Studio{% endblock %}
 
 {% block content %}
 <div class="page-header">
-  <h1 class="page-title">Application Settings</h1>
-  <p class="page-subtitle">Configure security policies, upload parameters, and visual theme preferences.</p>
+  <div class="eyebrow"><span class="status-dot"></span> PREFERENCES</div>
+  <h1 class="page-title">Settings</h1>
+  <p class="page-subtitle">Manage the appearance and file handling preferences for this workspace.</p>
 </div>
 
 <div style="max-width: 700px; margin: 0 auto;">
@@ -17,15 +18,15 @@
       </h3>
 
       <div class="form-group">
-        <label class="form-label" for="default_theme">Default Appearance Theme</label>
+        <label class="form-label" for="default_theme">        Appearance</label>
         <select name="default_theme" id="default_theme" class="form-input">
-          <option value="dark" {% if settings.default_theme == 'dark' %}selected{% endif %}>🌙 Dark Glassmorphism (Recommended)</option>
-          <option value="light" {% if settings.default_theme == 'light' %}selected{% endif %}>☀️ Light Mode</option>
+          <option value="dark" {% if settings.default_theme == 'dark' %}selected{% endif %}>Dark</option>
+          <option value="light" {% if settings.default_theme == 'light' %}selected{% endif %}>Light</option>
         </select>
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="auto_cleanup">Temporary Files Retention Expiry</label>
+        <label class="form-label" for="auto_cleanup">        Temporary file cleanup</label>
         <select name="auto_cleanup" id="auto_cleanup" class="form-input">
           <option value="15" {% if settings.auto_cleanup_minutes == '15' %}selected{% endif %}>15 Minutes</option>
           <option value="30" {% if settings.auto_cleanup_minutes == '30' %}selected{% endif %}>30 Minutes</option>
@@ -35,13 +36,13 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="max_upload_size">Maximum File Upload Limit (MB)</label>
+        <label class="form-label" for="max_upload_size">        Maximum upload size (MB)</label>
         <input type="number" name="max_upload_size" id="max_upload_size" class="form-input" value="{{ settings.max_upload_size_mb }}" min="10" max="500">
       </div>
 
       <div style="margin-top: 2rem;">
         <button type="submit" class="btn btn-primary" style="width: 100%;">
-          💾 Save Settings
+          Save preferences <span aria-hidden="true">→</span>
         </button>
       </div>
 
@@ -50,16 +51,16 @@
 
   <div class="glass-card" style="margin-top: 2rem;">
     <h3 style="font-size: 1.25rem; margin-bottom: 1rem; color: var(--accent-primary);">
-      🔐 Cryptographic Specifications
+      ✳ Protection details
     </h3>
     <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.75rem; color: var(--text-secondary); font-size: 0.95rem;">
-      <li>⚡ <strong>Cipher:</strong> AES-256-GCM (NIST SP 800-38D)</li>
-      <li>🔑 <strong>KDF:</strong> PBKDF2HMAC with SHA-256</li>
-      <li>🔄 <strong>KDF Iterations:</strong> 100,000 passes</li>
-      <li>🎲 <strong>Salt Size:</strong> 16 Bytes (128-bit random)</li>
-      <li>📌 <strong>Nonce Size:</strong> 12 Bytes (96-bit random)</li>
-      <li>🏷️ <strong>Auth Tag:</strong> 16 Bytes (128-bit GCM tag)</li>
-      <li>🗂️ <strong>Hashing Algorithm:</strong> SHA-256</li>
+      <li><strong>Cipher:</strong> AES-256-GCM (NIST SP 800-38D)</li>
+      <li><strong>Key derivation:</strong> PBKDF2HMAC with SHA-256</li>
+      <li><strong>Derivation iterations:</strong> 100,000</li>
+      <li><strong>Salt:</strong> 16 bytes, cryptographically random</li>
+      <li><strong>Nonce:</strong> 12 bytes, cryptographically random</li>
+      <li><strong>Authentication tag:</strong> 16 bytes</li>
+      <li><strong>File fingerprint:</strong> SHA-256</li>
     </ul>
   </div>
 </div>

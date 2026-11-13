@@ -9,7 +9,33 @@ document.addEventListener('DOMContentLoaded', () => {
     initPasswordGenerators();
     initFormProgress();
     initHistoryActions();
+    initCursorOilEffect();
 });
+
+/* Decorative pointer treatment; does not interact with file or form behavior. */
+function initCursorOilEffect() {
+    const layer = document.getElementById('cursorOilLayer');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!layer || reducedMotion || !window.matchMedia('(pointer: fine)').matches) return;
+
+    let lastSplash = 0;
+    document.addEventListener('pointermove', (event) => {
+        if (event.pointerType !== 'mouse') return;
+
+        const now = performance.now();
+        if (now - lastSplash < 55) return;
+        lastSplash = now;
+
+        const splash = document.createElement('span');
+        splash.className = 'oil-splash';
+        splash.style.left = `${event.clientX}px`;
+        splash.style.top = `${event.clientY}px`;
+        splash.style.setProperty('--splash-angle', `${Math.random() * 360}deg`);
+        splash.style.setProperty('--splash-size', `${5 + Math.random() * 9}px`);
+        layer.appendChild(splash);
+        splash.addEventListener('animationend', () => splash.remove(), { once: true });
+    }, { passive: true });
+}
 
 /* ==========================================
    1. Theme Management

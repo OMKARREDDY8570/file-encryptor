@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}Secure File Encryptor{% endblock %}</title>
-  <meta name="description" content="Production-grade AES-256 file encryption and decryption web application.">
+  <title>{% block title %}Cipher Studio{% endblock %}</title>
+  <meta name="description" content="A calm, private workspace for encrypting and restoring your files.">
   
   <!-- Modern Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -19,42 +19,44 @@
   <!-- Navigation Bar -->
   <nav class="navbar">
     <a href="{{ url_for('main.index') }}" class="brand">
-      <span class="brand-icon">🛡️</span>
-      SecureEncrypt
+      <span class="brand-icon" aria-hidden="true">C</span>
+      <span>Cipher<span class="brand-light">Studio</span></span>
     </a>
     
     <ul class="nav-links">
       <li class="nav-item">
         <a href="{{ url_for('main.index') }}" class="{% if request.endpoint == 'main.index' %}active{% endif %}">
-          🏠 Home
+          Home
         </a>
       </li>
       <li class="nav-item">
         <a href="{{ url_for('main.encrypt') }}" class="{% if request.endpoint == 'main.encrypt' %}active{% endif %}">
-          🔒 Encrypt
+          Encrypt
         </a>
       </li>
       <li class="nav-item">
         <a href="{{ url_for('main.decrypt') }}" class="{% if request.endpoint == 'main.decrypt' %}active{% endif %}">
-          🔓 Decrypt
+          Decrypt
         </a>
       </li>
       <li class="nav-item">
         <a href="{{ url_for('main.history') }}" class="{% if request.endpoint == 'main.history' %}active{% endif %}">
-          📜 History
+          Activity
         </a>
       </li>
       <li class="nav-item">
         <a href="{{ url_for('main.settings') }}" class="{% if request.endpoint == 'main.settings' %}active{% endif %}">
-          ⚙️ Settings
+          Settings
         </a>
       </li>
     </ul>
 
     <button id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle Theme">
-      <span id="themeIcon">🌙</span> Theme
+      <span id="themeIcon">🌙</span> <span>Theme</span>
     </button>
   </nav>
+
+  <div class="cursor-oil-layer" id="cursorOilLayer" aria-hidden="true"></div>
 
   <!-- Flash Messages Container -->
   {% with messages = get_flashed_messages(with_categories=true) %}
@@ -77,7 +79,7 @@
 
   <!-- Global Footer -->
   <footer class="footer">
-    <p>&copy; 2026 Secure File Encryptor. Powered by AES-256-GCM & PBKDF2HMAC. Production Ready.</p>
+    <p><span class="footer-mark" aria-hidden="true">✳</span> Private by design <span class="footer-divider">·</span> AES-256-GCM <span class="footer-divider">·</span> Your files stay yours</p>
   </footer>
 
   <!-- JavaScript Modules -->

@@ -1,61 +1,74 @@
 {% extends 'base.html' %}
 
-{% block title %}Home - Secure File Encryptor{% endblock %}
+{% block title %}Cipher Studio — Private file protection{% endblock %}
 
 {% block content %}
 <div class="hero-grid">
   <div class="hero-text">
-    <h1>Military-Grade File Encryption Made Simple.</h1>
-    <p>Encrypt and protect your sensitive documents, images, and archives with authenticated AES-256-GCM encryption before sharing or storing them anywhere.</p>
+    <div class="eyebrow"><span class="status-dot"></span> PRIVATE FILE WORKSPACE</div>
+    <h1>Your files.<br><span class="gradient-text">Your keys.</span><br>Your control.</h1>
+    <p>Protect sensitive files with authenticated encryption, or restore them whenever you need. Simple tools, with your password kept out of storage.</p>
     <div class="cta-group">
       <a href="{{ url_for('main.encrypt') }}" class="btn btn-primary">
-        🔒 Encrypt File Now
+        <span aria-hidden="true">↗</span> Protect a file
       </a>
       <a href="{{ url_for('main.decrypt') }}" class="btn btn-secondary">
-        🔓 Decrypt File
+        Restore a file <span aria-hidden="true">→</span>
       </a>
     </div>
+    <div class="hero-meta"><span>01 / Protect</span><span class="hero-meta-line"></span><span>02 / Restore</span><span class="hero-meta-line"></span><span>03 / Stay private</span></div>
   </div>
 
-  <div class="glass-card" style="text-align: center; padding: 3rem 2rem;">
-    <div style="font-size: 4rem; margin-bottom: 1rem;">🔐</div>
-    <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Zero Knowledge Architecture</h3>
-    <p style="color: var(--text-secondary); font-size: 0.95rem;">Your encryption keys and raw passwords are never saved, stored, or transmitted to any remote database. Derived strictly in volatile memory.</p>
+  <div class="hero-visual">
+    <div class="orbit orbit-one"></div>
+    <div class="orbit orbit-two"></div>
+    <div class="visual-card">
+      <div class="visual-topline"><span>PRIVATE WORKSPACE</span><span class="visual-live"><span class="status-dot"></span> READY</span></div>
+      <div class="visual-lock" aria-hidden="true"><span class="lock-halo"></span><span class="lock-icon">◈</span></div>
+      <div class="visual-caption">Protection, without<br>the extra noise.</div>
+      <div class="visual-bottomline"><span>ENCRYPTED</span><span class="visual-wave"></span><span>PRIVATE</span></div>
+    </div>
+    <div class="floating-chip chip-top"><span class="chip-icon">✳</span><span><strong>AES-256-GCM</strong><small>Authenticated encryption</small></span></div>
+    <div class="floating-chip chip-bottom"><span class="chip-check">✓</span><span><strong>Key stays yours</strong><small>Derived in memory</small></span></div>
   </div>
 </div>
 
 <!-- Features Grid -->
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-bottom: 3rem;">
+<div class="feature-grid">
   <div class="glass-card">
-    <div style="font-size: 2rem; margin-bottom: 0.75rem;">🛡️</div>
-    <h4 style="font-size: 1.15rem; margin-bottom: 0.5rem;">AES-256-GCM Mode</h4>
-    <p style="color: var(--text-secondary); font-size: 0.9rem;">Authenticated encryption algorithm that guarantees confidentiality and detects payload tampering.</p>
+    <div class="feature-icon">✳</div>
+    <span class="feature-index">01 — ENCRYPTION</span>
+    <h4>AES-256-GCM</h4>
+    <p>Authenticated encryption protects file contents and detects changes to encrypted data.</p>
   </div>
 
   <div class="glass-card">
-    <div style="font-size: 2rem; margin-bottom: 0.75rem;">🔑</div>
-    <h4 style="font-size: 1.15rem; margin-bottom: 0.5rem;">PBKDF2HMAC Key Derivation</h4>
-    <p style="color: var(--text-secondary); font-size: 0.9rem;">Hardened key stretching with 100,000 iterations and cryptographically random 16-byte salts.</p>
+    <div class="feature-icon">⌘</div>
+    <span class="feature-index">02 — KEY DERIVATION</span>
+    <h4>PBKDF2HMAC</h4>
+    <p>Your password is transformed into an encryption key in memory, never saved as a key.</p>
   </div>
 
   <div class="glass-card">
-    <div style="font-size: 2rem; margin-bottom: 0.75rem;">⚡</div>
-    <h4 style="font-size: 1.15rem; margin-bottom: 0.5rem;">SHA-256 Verification</h4>
-    <p style="color: var(--text-secondary); font-size: 0.9rem;">Computes SHA-256 checksums before and after encryption to verify file integrity.</p>
+    <div class="feature-icon">◈</div>
+    <span class="feature-index">03 — INTEGRITY</span>
+    <h4>SHA-256 checks</h4>
+    <p>File checksums help you verify the integrity of the files you process.</p>
   </div>
 
   <div class="glass-card">
-    <div style="font-size: 2rem; margin-bottom: 0.75rem;">🧹</div>
-    <h4 style="font-size: 1.15rem; margin-bottom: 0.5rem;">Secure Shredding</h4>
-    <p style="color: var(--text-secondary); font-size: 0.9rem;">Temporary files are automatically overwritten with random byte passes before unlinking.</p>
+    <div class="feature-icon">⌁</div>
+    <span class="feature-index">04 — CLEANUP</span>
+    <h4>Temporary file cleanup</h4>
+    <p>Temporary files are handled by the app's existing cleanup and deletion process.</p>
   </div>
 </div>
 
 <!-- Recent Activity Overview -->
 <div class="glass-card">
-  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
-    <h3 style="font-size: 1.3rem;">Recent Activity</h3>
-    <a href="{{ url_for('main.history') }}" class="btn btn-secondary btn-sm">View Full History &rarr;</a>
+  <div class="section-heading">
+    <div><span class="feature-index">YOUR WORKSPACE</span><h3>Recent activity</h3></div>
+    <a href="{{ url_for('main.history') }}" class="btn btn-secondary btn-sm">All activity <span aria-hidden="true">→</span></a>
   </div>
 
   {% if recent_encryptions or recent_decryptions %}
@@ -64,10 +77,10 @@
         <thead>
           <tr>
             <th>Filename</th>
-            <th>Type</th>
-            <th>Size</th>
-            <th>SHA-256</th>
-            <th>Date</th>
+            <th>Action</th>
+            <th>Processed size</th>
+            <th>File fingerprint</th>
+            <th>Processed</th>
           </tr>
         </thead>
         <tbody>
@@ -90,7 +103,7 @@
       </table>
     </div>
   {% else %}
-    <p style="color: var(--text-muted); text-align: center; padding: 2rem 0;">No encryption or decryption history found yet. Start by encrypting a file!</p>
+    <div class="empty-state"><span class="empty-symbol">↗</span><p>No activity yet. Protect your first file to see it here.</p></div>
   {% endif %}
 </div>
 {% endblock %}

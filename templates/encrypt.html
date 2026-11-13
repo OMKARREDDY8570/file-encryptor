@@ -1,11 +1,12 @@
 {% extends 'base.html' %}
 
-{% block title %}Encrypt File - Secure File Encryptor{% endblock %}
+{% block title %}Protect a file — Cipher Studio{% endblock %}
 
 {% block content %}
 <div class="page-header">
-  <h1 class="page-title">Encrypt File</h1>
-  <p class="page-subtitle">Protect your file with AES-256-GCM encryption & secure password key derivation.</p>
+  <div class="eyebrow"><span class="status-dot"></span> FILE PROTECTION</div>
+  <h1 class="page-title">Protect a file</h1>
+  <p class="page-subtitle">Choose a file and a password. Your encryption key is derived in memory.</p>
 </div>
 
 <div style="max-width: 700px; margin: 0 auto;">
@@ -14,16 +15,16 @@
       
       <!-- Drag & Drop Zone -->
       <div class="dropzone" id="dropzone">
-        <div class="dropzone-icon">📁</div>
-        <div class="dropzone-title">Drag & Drop your file here</div>
-        <div class="dropzone-subtitle">or click to browse your computer</div>
+        <div class="dropzone-icon">↥</div>
+        <div class="dropzone-title">Drop a file to get started</div>
+        <div class="dropzone-subtitle">or <span>browse your device</span></div>
         <input type="file" name="file" id="fileInput" class="file-input-hidden" required>
       </div>
 
       <!-- File Information Metadata Card -->
       <div class="file-info-card" id="fileInfoCard">
         <div style="font-weight: 700; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.5rem;">
-          File Selected
+          FILE READY TO PROTECT
         </div>
         <div class="file-info-grid">
           <div class="info-item">
@@ -48,14 +49,14 @@
       <!-- Password Section -->
       <div class="form-group">
         <div style="display: flex; justify-content: space-between; align-items: center;">
-          <label class="form-label" for="passwordInput">Encryption Password</label>
+          <label class="form-label" for="passwordInput">Choose an encryption password</label>
           <button type="button" id="generatePasswordBtn" class="btn btn-secondary btn-sm">
-            🎲 Generate Secure Password
+            ✳ Generate password
           </button>
         </div>
         
         <div class="input-wrapper">
-          <input type="password" name="password" id="passwordInput" class="form-input" placeholder="Enter strong encryption password..." required>
+          <input type="password" name="password" id="passwordInput" class="form-input" placeholder="Use a strong, memorable password" required>
           <button type="button" id="togglePasswordBtn" class="toggle-password-btn" title="Show/Hide Password">👁️</button>
         </div>
 
@@ -68,7 +69,7 @@
       <!-- Progress Bar Area -->
       <div class="progress-container" id="progressContainer">
         <div class="progress-label">
-          <span>Encrypting file...</span>
+          <span>Preparing protected file...</span>
           <span id="progressPercent">0%</span>
         </div>
         <div class="progress-track">
@@ -79,17 +80,17 @@
       <!-- Submit Action -->
       <div style="margin-top: 2rem;">
         <button type="submit" class="btn btn-primary" style="width: 100%;">
-          🔒 Encrypt & Protect File
+          Protect file <span aria-hidden="true">→</span>
         </button>
       </div>
 
       <!-- Result Card -->
       <div id="resultBox" style="display: none; margin-top: 1.5rem; padding: 1.25rem; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: var(--radius-md); text-align: center;">
         <div style="font-size: 2rem; margin-bottom: 0.5rem;">🎉</div>
-        <h4 style="color: var(--success); font-size: 1.2rem; margin-bottom: 0.5rem;">Encryption Complete!</h4>
-        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Your file has been encrypted with AES-256-GCM. Click below to download.</p>
+        <h4 style="color: var(--success); font-size: 1.2rem; margin-bottom: 0.5rem;">Your file is protected</h4>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Download the encrypted file and keep your password somewhere safe.</p>
         <a id="downloadResultBtn" href="#" class="btn btn-primary">
-          ⬇️ Download Encrypted File (.enc)
+          Download protected file <span aria-hidden="true">↓</span>
         </a>
       </div>
 

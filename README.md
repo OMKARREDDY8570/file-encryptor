@@ -1,11 +1,11 @@
-# Secure File Encryptor 🛡️🔒
+# Cipher Studio
 
-A high-performance, modern web application for military-grade file encryption and decryption built with Python Flask, Cryptography (AES-256-GCM), and pure HTML5/CSS3/JavaScript (Glassmorphism design).
+A private file protection and recovery workspace built with Python Flask, Cryptography (AES-256-GCM), HTML, CSS, and JavaScript.
 
 ## Features
 - **AES-256-GCM Authenticated Encryption**: Implements PBKDF2HMAC key derivation with 100,000 iterations, cryptographically secure random 16-byte salts, 12-byte nonces, and GCM authentication tags.
 - **Integrity Verification**: Automatic pre/post SHA-256 hash calculation for zero data corruption guarantee.
-- **Glassmorphism UI**: Ultra-modern, responsive interface with CSS custom properties, smooth transitions, drag & drop zones, and dynamic dark/light themes.
+- **Modern responsive UI**: Dark and light themes, file drag-and-drop, and a subtle cursor effect that respects reduced-motion preferences.
 - **Security Utilities**: Built-in entropy-driven password generator, live password strength meter, secure multi-pass file overwriting on deletion.
 - **Zero Passwords Stored**: Key derivation happens in-memory only. No encryption keys or passwords are ever logged or saved to database.
 - **Render Ready**: Native `render.yaml` and `Procfile` support out of the box.
@@ -26,7 +26,14 @@ python app.py
 
 Open in browser: `http://localhost:5000`
 
-## Production Deployment on Render
-Deploy directly to Render with standard Python runtime:
-- Build command: `pip install -r requirements.txt`
-- Start command: `gunicorn app:app`
+## Deploy on Render
+
+This repository includes a Render Blueprint in `render.yaml`.
+
+1. In Render, choose **New → Blueprint** and connect this GitHub repository.
+2. Select the branch you want to deploy (for example, `main`).
+3. Review the `secure-file-encryptor` web service and deploy the Blueprint.
+
+Render installs dependencies with `pip install -r requirements.txt` and starts the app with `gunicorn app:app`. The Blueprint generates a `SECRET_KEY` and sets the upload limit. Pushes to the connected branch can then trigger deployments.
+
+The app falls back to SQLite when `DATABASE_URL` is not set. Render's default filesystem is ephemeral, so local database contents and uploaded files are not durable across service replacement or restart. Configure a persistent disk and/or a managed PostgreSQL database for data that must persist; the app already supports `DATABASE_URL`.
