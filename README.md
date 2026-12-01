@@ -37,3 +37,11 @@ This repository includes a Render Blueprint in `render.yaml`.
 Render installs dependencies with `pip install -r requirements.txt` and starts the app with `gunicorn app:app`. The Blueprint generates a `SECRET_KEY` and sets the upload limit. Pushes to the connected branch can then trigger deployments.
 
 The app falls back to SQLite when `DATABASE_URL` is not set. Render's default filesystem is ephemeral, so local database contents and uploaded files are not durable across service replacement or restart. Configure a persistent disk and/or a managed PostgreSQL database for data that must persist; the app already supports `DATABASE_URL`.
+
+---
+
+## ❤️ Support My Work
+
+If you find this project useful, consider supporting its development.
+
+[![Donate with Razorpay](https://img.shields.io/badge/Donate-Razorpay-blue?style=for-the-badge&logo=razorpay)](https://razorpay.me/@omkarreddy)
